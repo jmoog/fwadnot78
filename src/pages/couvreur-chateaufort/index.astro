@@ -1,5 +1,15 @@
 ---
 import VillePage from '../../components/VillePage.astro';
+
+const GALERIE = [
+  { nom: "11-vue-drone-toiture-terminee", large: true, legende: "La toiture terminée, vue du ciel, le 19 novembre 2026.", alt: "Vue aérienne d'une maison de ville de Châteaufort après la réfection de sa toiture en tuiles terre cuite rouge" },
+  { nom: "01-avant-tuiles-mousse", legende: "Avant : mousse et lichens sur des tuiles poreuses.", alt: "Ancienne toiture couverte de mousse et de lichens à Châteaufort" },
+  { nom: "02-depose-anciennes-tuiles", legende: "La dépose de l'ancienne couverture.", alt: "Dépose des anciennes tuiles et des liteaux sur une toiture de Châteaufort" },
+  { nom: "03-ecran-sous-toiture-tuiles-neuves", legende: "Écran sous-toiture et tuiles neuves.", alt: "Écran sous-toiture et tuiles terre cuite neuves en cours de pose à Châteaufort" },
+  { nom: "05-faitage-closoir-ventile", legende: "Le closoir ventilé, avant les faîtières.", alt: "Closoir ventilé posé sur le faîtage d'une toiture neuve à Châteaufort" },
+  { nom: "08-pose-des-faitieres", legende: "La pose des faîtières.", alt: "Pose des tuiles faîtières sur une toiture refaite à Châteaufort" },
+  { nom: "09-apres-toiture-refaite", legende: "Après : la toiture refaite à neuf.", alt: "Toiture refaite en tuiles terre cuite rouge avec fenêtres de toit à Châteaufort" },
+];
 ---
 
 <VillePage
@@ -63,6 +73,34 @@ import VillePage from '../../components/VillePage.astro';
     en terre cuite rouge et faîtage ventilé.
   </p>
 
+  <h2>Une toiture du bourg refaite, en photos</h2>
+  <p>
+    Mousse et lichens sur des tuiles devenues poreuses, dépose pan par pan,
+    écran sous-toiture, puis faîtage ventilé et tuiles neuves en terre cuite
+    rouge : voici les étapes de ce chantier mené dans le bourg, du 3 au
+    19 novembre 2026.
+  </p>
+  <div class="galerie-ville">
+    {GALERIE.map((g) => (
+      <figure class={g.large ? 'galerie-ville__large' : undefined}>
+        <a href={`/images/refection-toiture-chateaufort-78-${g.nom}.webp`} class="galerie-ville__lien" data-legende={g.legende}>
+          <img
+            src={`/images/refection-toiture-chateaufort-78-${g.nom}-800.webp`}
+            alt={g.alt}
+            width={g.large ? 800 : 600} height={g.large ? 450 : 800}
+            loading="lazy" decoding="async"
+          />
+        </a>
+        <figcaption>{g.legende}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog class="galerie-ville__dialog" aria-label="Photo agrandie">
+    <button type="button" class="galerie-ville__fermer" aria-label="Fermer">×</button>
+    <img src="" alt="" />
+    <p></p>
+  </dialog>
+
   <h2>Nettoyage de toiture et reprise de la zinguerie</h2>
   <p>
     Applicateurs agréés des solutions Dalep, nous nettoyons les couvertures
@@ -84,3 +122,61 @@ import VillePage from '../../components/VillePage.astro';
     se renseigner avant de signer le devis.
   </p>
 </VillePage>
+
+<style>
+  .galerie-ville {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+    margin: 1.2rem 0 2rem;
+  }
+  .galerie-ville figure { margin: 0; }
+  .galerie-ville__large { grid-column: 1 / -1; }
+  .galerie-ville__lien { display: block; overflow: hidden; border-radius: var(--r, 10px); }
+  .galerie-ville img {
+    width: 100%; height: auto; display: block;
+    aspect-ratio: 3 / 4; object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .galerie-ville__large img { aspect-ratio: 16 / 9; }
+  .galerie-ville__lien:hover img { transform: scale(1.04); }
+  .galerie-ville figcaption {
+    font-size: .8rem; color: var(--muted, #6b7280);
+    margin-top: .4rem; line-height: 1.35; text-align: left;
+  }
+  .galerie-ville__dialog {
+    border: 0; padding: 0; background: transparent; overflow: visible;
+    margin: auto; inset: 0; position: fixed;
+    max-width: min(92vw, 1100px); max-height: 92vh;
+  }
+  .galerie-ville__dialog::backdrop { background: rgba(10, 20, 35, .85); }
+  .galerie-ville__dialog img { max-width: 100%; max-height: 82vh; display: block; margin: 0 auto; border-radius: 8px; }
+  .galerie-ville__dialog p { color: #fff; font-size: .9rem; margin: .6rem 0 0; text-align: left; }
+  .galerie-ville__fermer {
+    position: absolute; top: .4rem; right: .4rem;
+    width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
+    background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    .galerie-ville { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('.galerie-ville__dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const img = dlg.querySelector('img')!;
+    const leg = dlg.querySelector('p')!;
+    document.querySelectorAll<HTMLAnchorElement>('.galerie-ville__lien').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        img.src = a.href;
+        img.alt = a.querySelector('img')?.alt ?? '';
+        leg.textContent = a.dataset.legende ?? '';
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.galerie-ville__fermer')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
