@@ -249,6 +249,9 @@ const schema = {
     <AvisCarrousel avis={avisVille} titre={avisTitle ?? `Les avis de nos clients`} afficheTotal={false} mapsUrl={b.maps} />
   )}
 
+  <!-- ── Section optionnelle propre à la ville (ex. galerie d'un chantier) ── -->
+  <slot name="apres-avis" />
+
   <!-- ── CTA (texte gauche + photo droite) ── -->
   <section class="cta-split" aria-label={`Devis couvreur ${ville}`}>
     <div class="container">

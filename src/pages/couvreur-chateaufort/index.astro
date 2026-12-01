@@ -73,33 +73,6 @@ const GALERIE = [
     en terre cuite rouge et faîtage ventilé.
   </p>
 
-  <h2>Une toiture du bourg refaite, en photos</h2>
-  <p>
-    Mousse et lichens sur des tuiles devenues poreuses, dépose pan par pan,
-    écran sous-toiture, puis faîtage ventilé et tuiles neuves en terre cuite
-    rouge : voici les étapes de ce chantier mené dans le bourg, du 3 au
-    19 novembre 2026.
-  </p>
-  <div class="galerie-ville">
-    {GALERIE.map((g) => (
-      <figure class={g.large ? 'galerie-ville__large' : undefined}>
-        <a href={`/images/refection-toiture-chateaufort-78-${g.nom}.webp`} class="galerie-ville__lien" data-legende={g.legende}>
-          <img
-            src={`/images/refection-toiture-chateaufort-78-${g.nom}-800.webp`}
-            alt={g.alt}
-            width={g.large ? 800 : 600} height={g.large ? 450 : 800}
-            loading="lazy" decoding="async"
-          />
-        </a>
-        <figcaption>{g.legende}</figcaption>
-      </figure>
-    ))}
-  </div>
-  <dialog class="galerie-ville__dialog" aria-label="Photo agrandie">
-    <button type="button" class="galerie-ville__fermer" aria-label="Fermer">×</button>
-    <img src="" alt="" />
-    <p></p>
-  </dialog>
 
   <h2>Nettoyage de toiture et reprise de la zinguerie</h2>
   <p>
@@ -121,24 +94,52 @@ const GALERIE = [
     aucune démarche n'est en général nécessaire ; dans le doute, mieux vaut
     se renseigner avant de signer le devis.
   </p>
+  <section slot="apres-avis" class="section section--light" aria-labelledby="sec-galerie-chateaufort">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="sec-galerie-chateaufort">Une toiture du bourg refaite, en photos</h2>
+        <p>Une réfection complète menée du 3 au 19 novembre 2026, étape par étape.</p>
+      </div>
+      <div class="galerie-ville">
+        {GALERIE.map((g) => (
+          <figure class={g.large ? 'galerie-ville__large' : undefined}>
+            <a href={`/images/refection-toiture-chateaufort-78-${g.nom}.webp`} class="galerie-ville__lien" data-legende={g.legende}>
+              <img
+                src={`/images/refection-toiture-chateaufort-78-${g.nom}-800.webp`}
+                alt={g.alt}
+                width={g.large ? 800 : 600} height={g.large ? 450 : 800}
+                loading="lazy" decoding="async"
+              />
+            </a>
+            <figcaption>{g.legende}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog class="galerie-ville__dialog" aria-label="Photo agrandie">
+        <button type="button" class="galerie-ville__fermer" aria-label="Fermer">×</button>
+        <img src="" alt="" />
+        <p></p>
+      </dialog>
+    </div>
+  </section>
 </VillePage>
 
 <style>
   .galerie-ville {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .8rem;
-    margin: 1.2rem 0 2rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
   }
-  .galerie-ville figure { margin: 0; }
-  .galerie-ville__large { grid-column: 1 / -1; }
+  .galerie-ville figure { margin: 0; display: flex; flex-direction: column; }
   .galerie-ville__lien { display: block; overflow: hidden; border-radius: var(--r, 10px); }
   .galerie-ville img {
     width: 100%; height: auto; display: block;
     aspect-ratio: 3 / 4; object-fit: cover;
     transition: transform .35s ease;
   }
-  .galerie-ville__large img { aspect-ratio: 16 / 9; }
+  .galerie-ville__large { grid-column: span 2; }
+  .galerie-ville__large .galerie-ville__lien { flex: 1 1 auto; min-height: 0; }
+  .galerie-ville__large img { aspect-ratio: auto; height: 100%; object-position: center 35%; }
   .galerie-ville__lien:hover img { transform: scale(1.04); }
   .galerie-ville figcaption {
     font-size: .8rem; color: var(--muted, #6b7280);
@@ -157,8 +158,10 @@ const GALERIE = [
     width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
     background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .galerie-ville { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .galerie-ville__large { grid-row: auto; }
+    .galerie-ville__large img { aspect-ratio: 16 / 9; height: auto; }
   }
 </style>
 
