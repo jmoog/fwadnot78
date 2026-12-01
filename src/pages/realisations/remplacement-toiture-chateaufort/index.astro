@@ -2,29 +2,36 @@
 import RealisationPage from '../../../components/RealisationPage.astro';
 
 const ph = (nom: string, alt: string, w: number, h: number, caption?: string) => ({
-  src: `/images/${nom}.webp`, src800: `/images/${nom}-800.webp`, alt, w, h, caption,
+  src: `/images/refection-toiture-chateaufort-78-${nom}.webp`,
+  src800: `/images/refection-toiture-chateaufort-78-${nom}-800.webp`,
+  alt, w, h, caption,
 });
 
-const avant = ph("remplacement-toiture-chateaufort-78-01-avant", "Ancienne toiture en tuiles de terre cuite couverte de lichens à Châteaufort", 1200, 1600, "Avant : des tuiles poreuses, gagnées par les lichens.");
-const depose = ph("remplacement-toiture-chateaufort-78-02-depose", "Dépose des anciennes tuiles et des liteaux sur une toiture de Châteaufort", 1200, 1600, "La dépose de l'ancienne couverture, pan par pan.");
-const apres = ph("remplacement-toiture-chateaufort-78-03-apres", "Tuiles à emboîtement neuves en terre cuite rouge sur une toiture de Châteaufort", 1200, 1600, "Les tuiles neuves en terre cuite rouge, posées sur l'écran sous-toiture.");
-const facade = ph("remplacement-toiture-chateaufort-78-04", "Maison de Châteaufort sous échafaudage pendant le remplacement de sa toiture", 1200, 1600, "L'échafaudage en façade, protégé par un filet.");
+const drone   = ph("11-vue-drone-toiture-terminee", "Vue aérienne d'une maison de ville de Châteaufort après la réfection complète de sa toiture en tuiles terre cuite rouge", 1600, 900, "La toiture terminée, vue du ciel, le 19 novembre 2026.");
+const avant   = ph("01-avant-tuiles-mousse", "Ancienne toiture en terre cuite couverte de mousse et de lichens sur une maison de ville de Châteaufort", 1200, 1376, "Avant : des tuiles poreuses, gagnées par la mousse et les lichens.");
+const depose  = ph("02-depose-anciennes-tuiles", "Dépose des anciennes tuiles et des liteaux sur la toiture d'une maison de Châteaufort", 1200, 1408, "La dépose de l'ancienne couverture, pan par pan.");
+const ecran   = ph("03-ecran-sous-toiture-tuiles-neuves", "Écran sous-toiture et tuiles terre cuite neuves en cours de pose à Châteaufort", 1200, 1408, "L'écran sous-toiture, puis les tuiles neuves.");
+const facade  = ph("04-echafaudage-maison-de-ville", "Maison de ville de Châteaufort sous échafaudage avec filet de protection pendant la réfection de sa toiture", 1200, 1600, "L'échafaudage côté rue, habillé d'un filet.");
+const faitage = ph("05-faitage-closoir-ventile", "Closoir ventilé Edilians Siroko+ posé sur le faîtage d'une toiture neuve à Châteaufort", 1200, 1408, "Le closoir ventilé, posé avant les faîtières.");
+const faitieres = ph("08-pose-des-faitieres", "Pose des tuiles faîtières sur la toiture refaite d'une maison de Châteaufort", 1200, 1408, "La pose des faîtières, rang par rang.");
+const apres   = ph("09-apres-toiture-refaite", "Toiture refaite à neuf en tuiles terre cuite rouge avec faîtage et fenêtres de toit à Châteaufort", 1200, 1408, "Après : la toiture refaite, du faîtage jusqu'à l'égout.");
+const fenetre = ph("10-egout-et-fenetre-de-toit", "Fenêtre de toit raccordée aux tuiles neuves en terre cuite sur une toiture de Châteaufort", 1200, 1600, "Une fenêtre de toit raccordée à la nouvelle couverture.");
 
-const galerie = [avant, depose, apres, facade];
+const galerie = [avant, depose, ecran, facade, faitage, faitieres, apres, fenetre];
 ---
 
 <RealisationPage
-  title="Remplacement de toiture à Châteaufort (78) — Adnot Couverture"
-  description="À Châteaufort, une toiture ancienne en terre cuite déposée et remplacée : écran sous-toiture, liteaux et tuiles à emboîtement neuves. Novembre 2026."
+  title="Réfection complète de toiture à Châteaufort (78) — Adnot Couverture"
+  description="Du 3 au 19 novembre 2026, Francky et Warren Adnot ont refait la toiture d'une maison de ville de Châteaufort : tuiles terre cuite, faîtage ventilé."
   canonical="/realisations/remplacement-toiture-chateaufort/"
-  h1="Une toiture ancienne remplacée à neuf à Châteaufort"
-  lede="Tuiles poreuses, lichens, faîtage fatigué : sur cette maison de Châteaufort, la couverture en terre cuite avait fait son temps. Plutôt que de multiplier les réparations, les propriétaires ont choisi de la remplacer. Un chantier réalisé début novembre 2026."
-  breadcrumb="Remplacement de toiture à Châteaufort"
-  datePublished="2026-11-17"
+  h1="Réfection complète d'une toiture à Châteaufort"
+  lede="Au cœur du bourg de Châteaufort, cette maison de ville vivait sous une couverture en terre cuite usée par les années, la mousse et les lichens. Du 3 au 19 novembre 2026, Francky et Warren l'ont entièrement refaite, des liteaux jusqu'au faîtage. Voici le chantier, étape par étape."
+  breadcrumb="Réfection de toiture à Châteaufort"
+  datePublished="2026-12-01"
   lieu={{ nom: "Châteaufort", cp: "78117" }}
-  chips={["Remplacement complet de toiture", "Écran sous-toiture", "Tuiles terre cuite à emboîtement", "Début novembre 2026"]}
+  chips={["Réfection complète de toiture", "Maison de ville", "Tuiles terre cuite à emboîtement", "Faîtage ventilé", "Du 3 au 19 novembre 2026"]}
   bureau="magny"
-  hero={apres}
+  hero={drone}
   galerie={galerie}
   galerieTitle="Le chantier de Châteaufort en images"
   sidebarTitle="Devis gratuit à Châteaufort"
@@ -32,23 +39,26 @@ const galerie = [avant, depose, apres, facade];
     { href: "/couvreur-chateaufort/", label: "Couvreur à Châteaufort" },
     { href: "/refection-de-toiture-78/", label: "Réfection de toiture" },
     { href: "/velux-fenetre-de-toit-78/", label: "Fenêtres de toit" },
+    { href: "/demoussage-de-toiture-78/", label: "Démoussage de toiture" },
   ]}
   ctaTitle="Faites appel à votre couvreur à Châteaufort"
-  ctaDesc="Des tuiles qui s'effritent, une mousse qui revient chaque hiver ? Francky et Warren vous disent si votre toiture peut encore se réparer ou s'il vaut mieux la remplacer. <strong>Le devis est gratuit et sans engagement.</strong>"
+  ctaDesc="Votre toiture ressemble à celle de cette maison avant les travaux ? Francky et Warren vous disent si elle peut encore se réparer ou s'il vaut mieux la refaire. <strong>Le devis est gratuit et sans engagement.</strong>"
   ctaImg={facade}
 >
-  <h2>L'état de la toiture avant les travaux</h2>
+  <h2>Une couverture à bout de souffle, en plein bourg</h2>
   <div class="media-row">
     <div>
       <p>
-        Les tuiles d'origine, en terre cuite, ne protégeaient plus la maison.
-        Devenues poreuses, elles retenaient l'humidité et se couvraient de
-        lichens et de mousse. Les tuiles faîtières, scellées au mortier,
-        se dégradaient elles aussi.
+        Vue depuis le faîtage, la toiture ne laissait guère de doute. Les tuiles
+        d'origine, devenues poreuses, retenaient l'humidité. La mousse et les
+        lichens avaient gagné tout le versant, jusqu'aux tuiles faîtières
+        scellées au mortier.
       </p>
       <p>
-        À ce stade, un démoussage n'aurait fait que gagner un peu de temps.
-        Il fallait reprendre la toiture entière, du support jusqu'aux tuiles.
+        À ce stade, un <a href="/demoussage-de-toiture-78/">démoussage de la
+        toiture</a> n'aurait fait que repousser l'échéance : une tuile poreuse le
+        reste une fois nettoyée. Francky et Warren ont donc conseillé aux
+        propriétaires de refaire la couverture entière.
       </p>
     </div>
     <figure class="media-figure">
@@ -57,36 +67,161 @@ const galerie = [avant, depose, apres, facade];
         srcset={`${avant.src800} 800w, ${avant.src} 1200w`}
         sizes="(min-width: 780px) 360px, 100vw"
         alt={avant.alt}
-        width="1200" height="1600" loading="lazy"
+        width={avant.w} height={avant.h} loading="lazy"
       />
-      <figcaption>Avant les travaux : une couverture en fin de vie.</figcaption>
+      <figcaption>Le 3 novembre, avant les travaux.</figcaption>
     </figure>
   </div>
 
-  <h2>Notre réponse : une couverture entièrement refaite</h2>
-  <ul class="chantier-points">
-    <li>échafaudage en façade, protégé par un filet du côté de la rue ;</li>
-    <li>dépose des anciennes tuiles et des liteaux, pan par pan, pour garder la maison à l'abri ;</li>
-    <li>pose d'un <strong>écran sous-toiture</strong> sur la charpente, puis de liteaux neufs ;</li>
-    <li>couverture refaite en <strong>tuiles à emboîtement en terre cuite rouge</strong> ;</li>
-    <li>fenêtres de toit raccordées à la nouvelle couverture.</li>
-  </ul>
+  <h2>Un chantier de maison de ville, côté rue</h2>
+  <div class="media-row">
+    <div>
+      <p>
+        Sur une maison de ville, la toiture donne directement sur la rue, avec
+        des voisins de chaque côté et des voitures garées au pied de la façade.
+        L'échafaudage a été monté sur toute la hauteur et habillé d'un filet,
+        pour protéger le trottoir et les passants pendant la dépose.
+      </p>
+      <p>
+        Les anciennes tuiles ont ensuite été retirées pan par pan, pour que la
+        maison ne reste jamais découverte plus longtemps que nécessaire. Le
+        chantier a été suivi depuis le bureau de
+        <a href="/couvreur-magny-les-hameaux/">Magny-les-Hameaux</a>, la commune
+        voisine.
+      </p>
+    </div>
+    <figure class="media-figure">
+      <img
+        src={facade.src800}
+        srcset={`${facade.src800} 800w, ${facade.src} 1200w`}
+        sizes="(min-width: 780px) 360px, 100vw"
+        alt={facade.alt}
+        width={facade.w} height={facade.h} loading="lazy"
+      />
+      <figcaption>L'échafaudage et son filet de protection.</figcaption>
+    </figure>
+  </div>
 
-  <h2>Le résultat : une toiture saine pour de longues années</h2>
+  <h2>Du support aux tuiles, une toiture refaite à neuf</h2>
   <p>
-    La maison retrouve une toiture étanche, posée sur un écran sous-toiture
-    qui protège la charpente des infiltrations. La terre cuite rouge garde
-    l'esprit des toits du village, et le raccord soigné des
-    <a href="/velux-fenetre-de-toit-78/">fenêtres de toit</a> supprime l'un
-    des points faibles des couvertures anciennes.
+    Une fois l'ancienne couverture déposée, la charpente a été remise à nu
+    pour repartir d'un support sain :
+  </p>
+  <ul class="chantier-points">
+    <li>dépose des anciennes tuiles et des liteaux ;</li>
+    <li>pose d'un <strong>écran sous-toiture</strong>, qui protège la charpente des infiltrations et des poussières ;</li>
+    <li>liteaux neufs, pour des rangs de tuiles bien réguliers ;</li>
+    <li>couverture en <strong>tuiles à emboîtement en terre cuite rouge</strong> ;</li>
+    <li>raccords soignés autour de la souche de cheminée et des sorties de ventilation.</li>
+  </ul>
+  <p>
+    C'est tout l'intérêt d'une
+    <a href="/refection-de-toiture-78/">réfection complète de toiture</a> : on
+    ne se contente pas de changer ce qui se voit, on reconstruit la couverture
+    sur des bases neuves, pour de longues années.
+  </p>
+
+  <h2>Un faîtage ventilé, posé à sec</h2>
+  <div class="media-row">
+    <div>
+      <p>
+        Sur les toitures anciennes, le faîtage est souvent le point faible :
+        scellées au mortier, les faîtières finissent par se fendre et laisser
+        passer l'eau. Ici, elles sont posées à sec sur un closoir ventilé
+        Edilians Siroko+, une bande souple qui épouse le profil des tuiles.
+      </p>
+      <p>
+        Le closoir laisse l'air circuler sous la couverture tout en arrêtant la
+        pluie et la neige poudreuse. La charpente respire, et le faîtage ne
+        craint plus les fissures du mortier.
+      </p>
+    </div>
+    <figure class="media-figure">
+      <img
+        src={faitage.src800}
+        srcset={`${faitage.src800} 800w, ${faitage.src} 1200w`}
+        sizes="(min-width: 780px) 360px, 100vw"
+        alt={faitage.alt}
+        width={faitage.w} height={faitage.h} loading="lazy"
+      />
+      <figcaption>Le closoir ventilé, le 18 novembre.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Des fenêtres de toit bien raccordées</h2>
+  <div class="media-row">
+    <div>
+      <p>
+        La maison compte plusieurs fenêtres de toit, réparties sur les deux
+        versants. Chacune a été raccordée aux tuiles neuves avec soin : c'est
+        autour de ces ouvertures que les infiltrations apparaissent le plus
+        souvent.
+      </p>
+      <p>
+        Une fenêtre à remplacer, ou des combles à éclairer ? La pose de
+        <a href="/velux-fenetre-de-toit-78/">fenêtres de toit</a> se prévoit
+        idéalement en même temps que la réfection, tant que la couverture est
+        ouverte.
+      </p>
+    </div>
+    <figure class="media-figure">
+      <img
+        src={fenetre.src800}
+        srcset={`${fenetre.src800} 800w, ${fenetre.src} 1200w`}
+        sizes="(min-width: 780px) 360px, 100vw"
+        alt={fenetre.alt}
+        width={fenetre.w} height={fenetre.h} loading="lazy"
+      />
+      <figcaption>Une fenêtre de toit raccordée aux tuiles neuves.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Avant, après : le même toit, vu du faîtage</h2>
+  <div class="avant-apres">
+    <figure class="media-figure">
+      <img src={avant.src800} alt={avant.alt} width="800" height="917" loading="lazy" />
+      <figcaption>Le 3 novembre 2026</figcaption>
+    </figure>
+    <figure class="media-figure">
+      <img src={apres.src800} alt={apres.alt} width="800" height="939" loading="lazy" />
+      <figcaption>Le 19 novembre 2026</figcaption>
+    </figure>
+  </div>
+  <p>
+    Même point de vue, un peu plus de deux semaines d'écart. La terre cuite
+    rouge a retrouvé sa couleur, les faîtières sont parfaitement alignées et la
+    maison s'accorde de nouveau avec les toits du village.
+  </p>
+
+  <h2>Réparer ou refaire sa toiture ?</h2>
+  <p>
+    Une tuile cassée ou une petite fuite se règlent par une
+    <a href="/reparation-de-toiture-78/">réparation de toiture</a>. Mais quand
+    les interventions se succèdent d'un hiver à l'autre et que les tuiles
+    s'effritent, refaire la couverture devient la solution la plus sage.
   </p>
   <p>
-    Quand les réparations ne suffisent plus, une
-    <a href="/refection-de-toiture-78/">réfection complète de la toiture</a>
-    redonne à la maison un toit sain. C'est le travail de votre
-    <a href="/couvreur-chateaufort/">couvreur à Châteaufort</a> : Francky et
-    Warren interviennent dans tout le village et la vallée de Chevreuse
-    depuis leur bureau de
-    <a href="/couvreur-magny-les-hameaux/">Magny-les-Hameaux</a>.
+    Une toiture ouverte est aussi l'occasion de revoir
+    <a href="/isolation-de-toiture-78/">l'isolation des combles par le toit</a>,
+    sans toucher aux pièces de la maison.
+  </p>
+  <p>
+    D'autres chantiers du même genre sont à découvrir, comme cette
+    <a href="/realisations/refection-toiture-gif-sur-yvette/">toiture refaite à
+    neuf à Gif-sur-Yvette</a>. Et pour une maison du village, Francky et Warren
+    restent votre <a href="/couvreur-chateaufort/">couvreur à Châteaufort</a>,
+    de l'entretien à la réfection complète.
   </p>
 </RealisationPage>
+
+<style>
+  .avant-apres {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0 0;
+  }
+  .avant-apres img { width: 100%; height: auto; aspect-ratio: 6 / 7; object-fit: cover; border-radius: var(--r); display: block; }
+  .avant-apres + p { margin-top: 1rem; }
+  .avant-apres figcaption { font-size: .82rem; color: var(--muted); margin-top: .5rem; }
+</style>
