@@ -5,6 +5,7 @@ import {
   SITE_URL, TEL, TEL_HREF, TEL_MAGNY, TEL_MAGNY_HREF,
   ADRESSE_MONTIGNY, ADRESSE_MAGNY, MAPS_MONTIGNY, MAPS_MAGNY,
 } from '../data/site';
+import { realisationParSlug } from '../data/realisations';
 
 export interface Photo { src: string; src800: string; alt: string; w: number; h: number; caption?: string }
 
@@ -35,6 +36,12 @@ const {
   bureau, hero, video, galerie, galerieTitle, sidebarTitle, liens, ctaTitle, ctaDesc, ctaImg,
 } = Astro.props;
 
+// Rattachement à la ville (fil d'Ariane) : Accueil › Couvreur à [ville] › réalisation
+const fiche    = realisationParSlug(canonical);
+const villeNom = fiche?.ville ?? lieu.nom;
+const aVilleR  = villeNom.startsWith('Les ') ? `aux ${villeNom.slice(4)}` : villeNom.startsWith('Le ') ? `au ${villeNom.slice(3)}` : `à ${villeNom}`;
+const parent   = fiche?.villeSlug ? { href: fiche.villeSlug, label: `Couvreur ${aVilleR}` } : null;
+
 // Le bureau de Montigny répond sur le mobile (07), celui de Magny sur le fixe (01)
 const isMagny  = bureau === 'magny';
 const tel      = isMagny ? TEL_MAGNY : TEL;
@@ -58,9 +65,17 @@ const article = {
   },
   "mainEntityOfPage": `${SITE_URL}${canonical}`,
 };
+const fil = {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": `${SITE_URL}/` },
+    ...(parent ? [{ "@type": "ListItem", "position": 2, "name": parent.label, "item": `${SITE_URL}${parent.href}` }] : []),
+    { "@type": "ListItem", "position": parent ? 3 : 2, "name": breadcrumb, "item": `${SITE_URL}${canonical}` },
+  ],
+};
 const schema = {
   "@context": "https://schema.org",
-  "@graph": video ? [article, {
+  "@graph": video ? [article, fil, {
     "@type": "VideoObject",
     "name": video.name,
     "description": video.description,
@@ -68,7 +83,7 @@ const schema = {
     "uploadDate": datePublished,
     "contentUrl": `${SITE_URL}${video.src}`,
     "publisher": { "@id": `${SITE_URL}/#organization` },
-  }] : [article],
+  }] : [article, fil],
 };
 ---
 
@@ -87,9 +102,9 @@ const schema = {
       <nav class="breadcrumb" aria-label="Fil d'Ariane">
         <a href="/">Accueil</a>
         <span>›</span>
-        <a href="/realisations/">Réalisations</a>
-        <span>›</span>
-        <span>{breadcrumb}</span>
+        {parent && (<><a href={parent.href}>{parent.label}</a>
+        <span>›</span></>)}
+        <span aria-current="page">{breadcrumb}</span>
       </nav>
 
       <h1 class="chantier-h1">{h1}</h1>
@@ -166,7 +181,6 @@ const schema = {
             <h3 style="font-size:1rem;">À voir aussi</h3>
             <ul class="sidebar__links">
               {liens.map(l => <li><a href={l.href}>{l.label}</a></li>)}
-              <li><a href="/realisations/">Toutes nos réalisations</a></li>
             </ul>
           </div>
         </aside>

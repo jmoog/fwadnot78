@@ -96,10 +96,6 @@ const REALISATIONS = [
         <div class="sitemap__section">
           <h2>Nos réalisations</h2>
           <div class="pds-grid">
-            <a href="/realisations/" class="pds-card">
-              <strong>Toutes nos réalisations</strong>
-              <span>Chantiers de couverture dans les Yvelines</span>
-            </a>
             {REALISATIONS.map(r => (
               <a href={r.slug} class="pds-card">
                 <strong>{r.titre}</strong>

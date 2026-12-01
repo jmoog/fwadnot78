@@ -4,6 +4,7 @@
 import Layout from '../layouts/Layout.astro';
 import AvisCarrousel from './AvisCarrousel.astro';
 import { AVIS } from '../data/avis';
+import { realisationsDeVille } from '../data/realisations';
 import {
   SITE_URL, NOM, SERVICES,
   TEL, TEL_HREF, ADRESSE_MONTIGNY,
@@ -36,6 +37,10 @@ const {
   h1, heroDesc, heroImg, bureau, avisNoms, avisTitle,
   servicesTitle, cards, ctaImg, ctaTitle, mairie,
 } = Astro.props;
+
+// Réalisations rattachées à cette ville (lien depuis la page ville)
+const chantiers = realisationsDeVille(canonical);
+const aVilleC   = ville.startsWith('Les ') ? `aux ${ville.slice(4)}` : ville.startsWith('Le ') ? `au ${ville.slice(3)}` : `à ${ville}`;
 
 // Contractions devant les communes en « Le / Les » : aux Molières, des Molières
 const aVille  = ville.startsWith('Les ') ? `aux ${ville.slice(4)}` : ville.startsWith('Le ') ? `au ${ville.slice(3)}` : `à ${ville}`;
@@ -229,6 +234,15 @@ const schema = {
               <span style="font-weight:700;font-size:.74rem;color:var(--dark);line-height:1.2;">Garantie décennale</span>
             </div>
           </div>
+
+          {chantiers.length > 0 && (
+            <div class="sidebar__card" style="margin-top:1.5rem;">
+              <h3 style="font-size:1rem;">Nos chantiers {aVilleC}</h3>
+              <ul class="sidebar__links">
+                {chantiers.map(r => <li><a href={r.slug}>{r.titre}</a></li>)}
+              </ul>
+            </div>
+          )}
 
           <div class="sidebar__card" style="margin-top:1.5rem;">
             <h3 style="font-size:1rem;">Nos services</h3>

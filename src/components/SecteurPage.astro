@@ -5,6 +5,7 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE_URL, NOM, NOM_ALT, FONDATEURS, EMAIL, SIRET, SERVICES, SECTEURS } from '../data/site';
 import AvisCarrousel from './AvisCarrousel.astro';
+import { realisationsDeVille } from '../data/realisations';
 
 export interface Props {
   title       : string;
@@ -44,6 +45,10 @@ const {
   servicesTitle, servicesIntro, cardsTexts, avisTitle, avisAfficheTotal, avisPosition, villesProches,
   galerie, galerieTitle, portraitTitle, ctaTitle, ctaImg, etablissement,
 } = Astro.props;
+
+// Réalisations rattachées à cette ville (lien depuis la page ville)
+const chantiers = realisationsDeVille(canonical);
+const aVilleC   = ville.startsWith('Les ') ? `aux ${ville.slice(4)}` : ville.startsWith('Le ') ? `au ${ville.slice(3)}` : `à ${ville}`;
 
 // Photo du CTA (texte à gauche, image à droite) — défaut générique si non fournie
 const ctaImage = ctaImg ?? {
@@ -292,6 +297,15 @@ const schema = {
               </div>
             )}
           </div>
+
+          {chantiers.length > 0 && (
+            <div class="sidebar__card" style="margin-top:1.5rem;">
+              <h3 style="font-size:1rem;">Nos chantiers {aVilleC}</h3>
+              <ul class="sidebar__links">
+                {chantiers.map(r => <li><a href={r.slug}>{r.titre}</a></li>)}
+              </ul>
+            </div>
+          )}
 
           <div class="sidebar__card" style="margin-top:1.5rem;">
             <h3 style="font-size:1rem;">Nos services</h3>

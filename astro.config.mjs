@@ -7,6 +7,10 @@ export default defineConfig({
   output: 'static',
   site: 'https://ent-adnot-couverture.fr',
   trailingSlash: 'always',
+  // Page « toutes nos réalisations » supprimée : chaque réalisation est rattachée à sa ville
+  redirects: {
+    '/realisations/': '/',
+  },
   adapter: node({
     mode: 'standalone',
   }),
